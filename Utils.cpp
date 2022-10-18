@@ -1059,6 +1059,11 @@ bool IsFilesystemSupported(const std::string& fsType) {
     /* fuse filesystems */
     supported.append("fuse\tntfs\n");
 
+    /* treat sdfat/texfat as exfat */
+    if (supported.find("sdfat\n") != std::string::npos || supported.find("texfat\n") != std::string::npos) {
+        supported.append("\texfat\n");
+    }
+
     return supported.find(fsType + "\n") != std::string::npos;
 }
 
